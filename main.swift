@@ -16,10 +16,10 @@ class Feitico {
 
 class Personagem {
     var nome: String = ""
-    var vidaMaxima: Int = 120
-    var vidaAtual: Int = 120
-    var manaMaxima: Int = 180
-    var manaAtual: Int = 180
+    var vidaMaxima: Int = 175
+    var vidaAtual: Int = 175
+    var manaMaxima: Int = 225
+    var manaAtual: Int = 225
     var spellBook: [Feitico] = []
 
 
@@ -58,7 +58,7 @@ class Inimigo {
 
 
     func atacar(jogador: Personagem) {
-        let dano = Int.random(in: 10...30)
+        let dano = Int.random(in: 10...25)
         jogador.receberDano(dano)
         print("\(nome) atacou causando \(dano) de dano.")
     }
@@ -80,7 +80,7 @@ class Inimigo {
 
 
 func batalha(jogador: Personagem, inimigo: Inimigo) {
-    print("\nA batalha começou contra \(inimigo.nome).")
+    print("\nVoçe encontrou \(inimigo.nome). A batalha começou!!.")
 
 
     while jogador.estaVivo() && inimigo.estaVivo() {
@@ -121,11 +121,11 @@ func batalha(jogador: Personagem, inimigo: Inimigo) {
 }
 
 func recuperarAposBatalha(jogador: Personagem) {
-    let curaVida = Int(Double(jogador.vidaMaxima) * 0.20)
+    let curaVida = Int(Double(jogador.vidaMaxima) * 0.30)
     jogador.vidaAtual = min(jogador.vidaAtual + curaVida, jogador.vidaMaxima)
 
 
-    let recuperaMana = Int(Double(jogador.manaMaxima) * 0.70)
+    let recuperaMana = Int(Double(jogador.manaMaxima) * 0.35)
     jogador.manaAtual = min(jogador.manaAtual + recuperaMana, jogador.manaMaxima)
 
 
@@ -174,7 +174,7 @@ func menu() {
         case "1":
             iniciarJogo()
         case "2":
-            print("\nDesenvolvido por João Pedro Gama")
+            print("\nDesenvolvido por João Pedro Gama!")
         case "3":
             print("\nEncerrando...")
             exit(0)
@@ -234,7 +234,7 @@ func iniciarJogo() {
 
 
     print("\nVocê decide testar suas habilidades enfrentando criaturas próximas à Academia.")
-
+    print("\nVoçê acaba de achar um inimigo, CUIDADO!!!")
 
     let inimigos: [Inimigo] = [
         {
@@ -278,11 +278,12 @@ func iniciarJogo() {
 
 // Final
     print("""
-Ao derrotar o Lich, a energia sombria se desfaz.
+Ao derrotar o Lich voçê descobre que ele que estava por traz dos monstros na floresta e estava fazendo isso para completar seu plano de ressureição.
+logo depois voçê consegue ver a energia sombria se desfazendo.
+
 A Academia está salva graças ao seu poder.
 
-
-A partir de hoje, você é reconhecido como o “MERLIN”.
+A partir de hoje, você é reconhecido como o “MERLIN”, o mago lendário.
 
 
 Fim.
